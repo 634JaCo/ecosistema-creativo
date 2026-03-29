@@ -1,0 +1,121 @@
+{
+  "name": "Ecosistema Creativo - Análisis de Tendencias 24/7",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "cron-trigger",
+      "name": "Cron - Cada 6 Horas",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "model": "gsxr/one",
+        "messages": {
+          "values": [
+            {
+              "content": "Actúa como 'The Scout' (analista de tendencias). Investiga las tendencias actuales en el nicho de IA, automatización y creación de contenido. Entrega un reporte con formato de tabla: | Tendencia | Plataforma | Relevancia | Ángulo Sugerido |. Incluye al menos 5 tendencias rankeadas por potencial de viralidad. Sé conciso y directo."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.8
+        }
+      },
+      "id": "ollama-trends",
+      "name": "Ollama - Análisis de Tendencias",
+      "type": "@n8n/n8n-nodes-langchain.lmOllama",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "credentials": {
+        "ollamaApi": {
+          "id": "CONFIGURAR",
+          "name": "Ollama Local"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "value": "CONFIGURAR_ID_GOOGLE_SHEET"
+        },
+        "sheetName": "Tendencias",
+        "columns": {
+          "mappingMode": "autoMapInputData"
+        }
+      },
+      "id": "google-sheets",
+      "name": "Google Sheets - Log de Tendencias",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [750, 200],
+      "notes": "Opcional: Guarda las tendencias en un Google Sheet para tracking histórico."
+    },
+    {
+      "parameters": {
+        "content": "={{ '## Reporte de Tendencias - ' + new Date().toISOString().split('T')[0] + '\\n\\n' + $json.response }}",
+        "fileName": "={{ 'tendencias_' + new Date().toISOString().split('T')[0] + '.md' }}",
+        "options": {
+          "append": false
+        }
+      },
+      "id": "write-file",
+      "name": "Guardar Reporte Local",
+      "type": "n8n-nodes-base.writeFile",
+      "typeVersion": 1,
+      "position": [750, 400],
+      "notes": "Guarda el reporte en el directorio local del ecosistema."
+    }
+  ],
+  "connections": {
+    "Cron - Cada 6 Horas": {
+      "main": [
+        [
+          {
+            "node": "Ollama - Análisis de Tendencias",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama - Análisis de Tendencias": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Log de Tendencias",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Guardar Reporte Local",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "ecosistema-creativo"
+    },
+    {
+      "name": "tendencias"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "name": "Ecosistema Creativo - Pipeline Creativo Completo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "creative-pipeline-full",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-pipeline",
+      "name": "Webhook - Nueva Idea",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "notes": "Recibe: { idea: 'tu idea', formato: 'reel|carrusel|thread' }"
+    },
+    {
+      "parameters": {
+        "command": "={{ 'cd C:\\\\Users\\\\TU_USUARIO\\\\ecosistema-creativo && ollama run gsxr/one \"Lee el archivo CLAUDE.md y el skill en skills/brief/prompt.md. Ahora ejecuta el rol de The Planner con esta idea: ' + $json.body.idea + '. Formato: ' + $json.body.formato + '\"' }}"
+      },
+      "id": "step-1-brief",
+      "name": "Paso 1 - /brief (The Planner)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "command": "={{ 'cd C:\\\\Users\\\\TU_USUARIO\\\\ecosistema-creativo && ollama run gsxr/one \"Lee el archivo CLAUDE.md y el skill en skills/concept/prompt.md. Aquí está el brief: ' + $json.stdout.replace(/\"/g, \"'\") + '. Genera 3 conceptos creativos.\"' }}"
+      },
+      "id": "step-2-concept",
+      "name": "Paso 2 - /concept (Creative Director)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [750, 300]
+    },
+    {
+      "parameters": {
+        "command": "={{ 'cd C:\\\\Users\\\\TU_USUARIO\\\\ecosistema-creativo && ollama run gsxr/one \"Lee el archivo CLAUDE.md y el skill en skills/script/prompt.md. Selecciona el mejor concepto de estos: ' + $json.stdout.replace(/\"/g, \"'\") + '. Escribe el guión completo.\"' }}"
+      },
+      "id": "step-3-script",
+      "name": "Paso 3 - /script (Scriptwriter)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1000, 300]
+    },
+    {
+      "parameters": {
+        "command": "={{ 'cd C:\\\\Users\\\\TU_USUARIO\\\\ecosistema-creativo && ollama run gsxr/one \"Lee el archivo CLAUDE.md y el skill en skills/art-direction/prompt.md. Aquí está el guión: ' + $json.stdout.replace(/\"/g, \"'\") + '. Genera los prompts visuales para cada escena.\"' }}"
+      },
+      "id": "step-4-art",
+      "name": "Paso 4 - /art-direction (Art Director)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1250, 300]
+    },
+    {
+      "parameters": {
+        "content": "={{ $json.stdout }}",
+        "fileName": "={{ 'C:\\\\Users\\\\TU_USUARIO\\\\ecosistema-creativo\\\\output\\\\pipeline_' + new Date().toISOString().split('T')[0] + '.md' }}",
+        "options": {
+          "append": false
+        }
+      },
+      "id": "save-output",
+      "name": "Guardar Resultado del Pipeline",
+      "type": "n8n-nodes-base.writeFile",
+      "typeVersion": 1,
+      "position": [1500, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Nueva Idea": {
+      "main": [
+        [
+          {
+            "node": "Paso 1 - /brief (The Planner)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paso 1 - /brief (The Planner)": {
+      "main": [
+        [
+          {
+            "node": "Paso 2 - /concept (Creative Director)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paso 2 - /concept (Creative Director)": {
+      "main": [
+        [
+          {
+            "node": "Paso 3 - /script (Scriptwriter)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paso 3 - /script (Scriptwriter)": {
+      "main": [
+        [
+          {
+            "node": "Paso 4 - /art-direction (Art Director)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paso 4 - /art-direction (Art Director)": {
+      "main": [
+        [
+          {
+            "node": "Guardar Resultado del Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "name": "ecosistema-creativo"
+    },
+    {
+      "name": "pipeline"
+    }
+  ]
+}
