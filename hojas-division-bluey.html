@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repartimos y compartimos con Bluey - Hojas para imprimir</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Comic Sans MS", Arial, sans-serif;
+    color: #1f2a1f;
+    background: #fff;
+  }
+  .hoja {
+    width: 100%;
+    height: 273mm;
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+    page-break-after: always;
+    break-after: page;
+    border: 3px solid #6b7a4b;
+    border-radius: 14px;
+    padding: 6mm 8mm;
+    overflow: hidden;
+  }
+  .hoja:last-child { page-break-after: auto; break-after: auto; }
+  header { text-align: center; }
+  h1 {
+    margin: 0;
+    font-size: 30pt;
+    color: #4f5d33;
+  }
+  .sub {
+    margin: 2mm 0 0;
+    font-size: 13pt;
+    color: #4f5d33;
+  }
+  .datos {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13pt;
+  }
+  .linea-campo {
+    display: inline-block;
+    border-bottom: 2px solid #1f2a1f;
+    width: 75mm;
+  }
+  .ejercicio {
+    border: 2px solid #6b7a4b;
+    border-radius: 12px;
+    padding: 5mm 6mm;
+  }
+  .ejercicio .titulo {
+    font-size: 11pt;
+    font-weight: bold;
+    color: #4f5d33;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+  }
+  .enunciado {
+    font-size: 17pt;
+    margin: 2mm 0 0;
+    line-height: 1.35;
+  }
+  .instruccion {
+    font-size: 13pt;
+    margin: 2mm 0 0;
+    font-style: italic;
+  }
+  .cuenta {
+    text-align: center;
+    font-size: 24pt;
+    margin: 3mm 0 1mm;
+    font-weight: bold;
+  }
+  .cuenta .resp {
+    display: inline-block;
+    width: 35mm;
+    border-bottom: 3px solid #1f2a1f;
+    margin-left: 4mm;
+  }
+  .label {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #4f5d33;
+    margin: 2mm 0 2mm;
+  }
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3mm 3mm;
+    justify-content: center;
+    padding: 2mm 0 0;
+  }
+  .it {
+    width: 9mm;
+    height: 9mm;
+    border-radius: 50%;
+    border: 2px solid #1f2a1f;
+    display: inline-block;
+  }
+  .it.dulce { background: #f7b6d2; border-radius: 35% 35% 35% 35%; }
+  .it.pelota { background: #ffffff; background-image: radial-gradient(circle at 35% 35%, #fff 0 18%, transparent 19%), linear-gradient(135deg, transparent 45%, #1f2a1f 45% 55%, transparent 55%); }
+  .it.galleta { background: #f2d29b; }
+  .it.galleta::after {
+    content: "";
+    display: block;
+    width: 2mm;
+    height: 2mm;
+    margin: 2.2mm auto 0;
+    background: #6b4a22;
+    border-radius: 50%;
+    box-shadow: 2.5mm -1mm 0 #6b4a22, -2.5mm 1.5mm 0 #6b4a22;
+  }
+  .grupos {
+    display: grid;
+    gap: 4mm;
+    margin-top: 2mm;
+  }
+  .grupos.g2 { grid-template-columns: repeat(2, 1fr); }
+  .grupos.g3 { grid-template-columns: repeat(3, 1fr); }
+  .grupos.g4 { grid-template-columns: repeat(4, 1fr); }
+  .caja {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .zona {
+    border: 3px dashed #6b7a4b;
+    border-radius: 12px;
+    height: 46mm;
+    background: #fbfcf7;
+  }
+  .nom {
+    text-align: center;
+    margin-top: 2mm;
+    font-size: 13pt;
+    font-weight: bold;
+    border: 2px solid #1f2a1f;
+    border-radius: 8px;
+    padding: 1mm 0;
+  }
+  .por-grupo {
+    text-align: center;
+    font-size: 13pt;
+    margin-top: 1mm;
+  }
+  .por-grupo .linea-corta {
+    display: inline-block;
+    width: 18mm;
+    border-bottom: 2px solid #1f2a1f;
+  }
+  .comprueba {
+    border: 2px solid #6b7a4b;
+    border-radius: 12px;
+    padding: 4mm 6mm;
+    font-size: 15pt;
+    text-align: center;
+  }
+  .comprueba .linea-corta {
+    display: inline-block;
+    width: 14mm;
+    border-bottom: 2px solid #1f2a1f;
+  }
+  .comprueba .etiqueta {
+    display: block;
+    font-size: 11pt;
+    font-weight: bold;
+    color: #4f5d33;
+    text-transform: uppercase;
+    margin-bottom: 2mm;
+  }
+  footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 11pt;
+    color: #4f5d33;
+  }
+  .compartir {
+    border-top: 2px dashed #6b7a4b;
+    padding-top: 3mm;
+    font-size: 12pt;
+  }
+  .compartir span { font-size: 12pt; }
+  @media screen {
+    body { background: #e9ecdf; padding: 10px; }
+    .hoja { background: #fff; width: 210mm; height: 297mm; margin: 0 auto 20px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  }
+</style>
+</head>
+<body>
+<div id="hojas"></div>
+
+<script>
+  // Datos: mismo método que la foto original (dibujar, repartir, contar y comprobar).
+  // Hoja A = mismos números de la foto. Hoja B = números nuevos del mismo ejercicio.
+  const hojas = [
+    { ej: 1, letra: "A", total: 12, grupos: 3, icono: "dulce", unidad: "dulces",
+      texto: "Bluey tiene <b>12 dulces</b> y quiere repartirlos entre <b>3 amigos</b>.",
+      nombres: ["Bluey", "Bingo", "Luci"] },
+    { ej: 1, letra: "B", total: 15, grupos: 3, icono: "dulce", unidad: "dulces",
+      texto: "Bluey tiene <b>15 dulces</b> y quiere repartirlos entre <b>3 amigos</b>.",
+      nombres: ["Bluey", "Bingo", "Luci"] },
+    { ej: 2, letra: "A", total: 20, grupos: 4, icono: "pelota", unidad: "pelotas",
+      texto: "Bingo tiene <b>20 pelotas</b> y quiere repartirlas en <b>4 cajas</b>.",
+      nombres: ["Bingo", "Coco", "Luci", "Bluey"] },
+    { ej: 2, letra: "B", total: 24, grupos: 4, icono: "pelota", unidad: "pelotas",
+      texto: "Bingo tiene <b>24 pelotas</b> y quiere repartirlas en <b>4 cajas</b>.",
+      nombres: ["Bingo", "Coco", "Luci", "Bluey"] },
+    { ej: 3, letra: "A", total: 18, grupos: 2, icono: "galleta", unidad: "galletas",
+      texto: "Chilli horneó <b>18 galletas</b> y quiere repartirlas en <b>2 platos</b>.",
+      nombres: ["Coco", "Mamá"] },
+    { ej: 3, letra: "B", total: 16, grupos: 2, icono: "galleta", unidad: "galletas",
+      texto: "Chilli horneó <b>16 galletas</b> y quiere repartirlas en <b>2 platos</b>.",
+      nombres: ["Coco", "Mamá"] }
+  ];
+
+  const cont = document.getElementById("hojas");
+  const nombresGrupo = { 2: "plato", 3: "amigo", 4: "caja" };
+  const genero = { 2: "platos", 3: "amigos", 4: "cajas" };
+
+  hojas.forEach((h, idx) => {
+    const por = h.total / h.grupos;
+    const items = Array.from({ length: h.total }, () => `<span class="it ${h.icono}"></span>`).join("");
+    const cajas = h.nombres.map(n => `
+      <div class="caja">
+        <div class="zona"></div>
+        <div class="nom">${n}</div>
+        <div class="por-grupo">Tiene: <span class="linea-corta"></span></div>
+      </div>`).join("");
+    const suma = Array.from({ length: h.grupos }, () => `<span class="linea-corta"></span>`).join(" + ");
+
+    const sec = document.createElement("section");
+    sec.className = "hoja";
+    sec.innerHTML = `
+      <header>
+        <h1>¡Repartimos y compartimos!</h1>
+        <p class="sub">con Bluey y su familia · División: repartir en partes iguales</p>
+      </header>
+
+      <div class="datos">
+        <div>Nombre: <span class="linea-campo"></span></div>
+        <div>Fecha: <span class="linea-campo" style="width:45mm"></span></div>
+      </div>
+
+      <div class="ejercicio">
+        <div class="titulo">Ejercicio ${h.ej} · Hoja ${h.letra} (${idx + 1} de ${hojas.length})</div>
+        <p class="enunciado">${h.texto}</p>
+        <p class="instruccion">Dibuja y reparte: pon ${h.unidad} en cada ${nombresGrupo[h.grupos]}, una por una.</p>
+
+        <div class="label">Estos son los ${h.unidad} (cuéntalos antes de repartir):</div>
+        <div class="items">${items}</div>
+      </div>
+
+      <div class="cuenta">
+        ${h.total} ÷ ${h.grupos} = <span class="resp"></span>
+      </div>
+
+      <div class="grupos g${h.grupos}">${cajas}</div>
+
+      <div class="comprueba">
+        <span class="etiqueta">Comprueba con una suma</span>
+        ${suma} = ${h.total}
+        <div style="font-size:12pt;margin-top:2mm;">Cada ${nombresGrupo[h.grupos]} recibe <span class="linea-corta"></span> ${h.unidad}.</div>
+      </div>
+
+      <footer>¡Muy bien! Compartir es divertido · Aprendemos a compartir con respeto</footer>
+    `;
+    cont.appendChild(sec);
+  });
+</script>
+</body>
+</html>
