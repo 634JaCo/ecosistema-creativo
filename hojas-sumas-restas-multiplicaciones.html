@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sumamos, restamos y multiplicamos con Bluey - Hojas para imprimir</title>
+<style>
+  @page { size: A4; margin: 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", "Comic Sans MS", Arial, sans-serif;
+    color: #1f2a1f;
+    background: #fff;
+  }
+  .hoja {
+    width: 100%;
+    height: 273mm;
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+    page-break-after: always;
+    break-after: page;
+    border: 3px solid #6b7a4b;
+    border-radius: 14px;
+    padding: 6mm 8mm;
+    overflow: hidden;
+  }
+  .hoja:last-child { page-break-after: auto; break-after: auto; }
+  header { text-align: center; }
+  h1 { margin: 0; font-size: 28pt; color: #4f5d33; }
+  .sub { margin: 2mm 0 0; font-size: 13pt; color: #4f5d33; }
+  .datos { display: flex; justify-content: space-between; font-size: 13pt; }
+  .linea-campo { display: inline-block; border-bottom: 2px solid #1f2a1f; width: 75mm; }
+  .ejercicio { border: 2px solid #6b7a4b; border-radius: 12px; padding: 5mm 6mm; }
+  .titulo { font-size: 11pt; font-weight: bold; color: #4f5d33; text-transform: uppercase; letter-spacing: 0.5pt; }
+  .enunciado { font-size: 17pt; margin: 2mm 0 0; line-height: 1.35; }
+  .instruccion { font-size: 13pt; margin: 2mm 0 0; font-style: italic; }
+  .cuenta { text-align: center; font-size: 26pt; margin: 3mm 0 1mm; font-weight: bold; }
+  .resp { display: inline-block; width: 35mm; border-bottom: 3px solid #1f2a1f; margin-left: 4mm; }
+  .label { font-size: 12pt; font-weight: bold; color: #4f5d33; margin: 2mm 0; }
+  .items { display: flex; flex-wrap: wrap; gap: 3mm; justify-content: center; }
+  .it { width: 9mm; height: 9mm; border-radius: 50%; border: 2px solid #1f2a1f; display: inline-block; }
+  .it.dulce { background: #f7b6d2; border-radius: 35%; }
+  .it.pelota { background: #fff; }
+  .it.galleta { background: #f2d29b; }
+  .grupos { display: grid; gap: 4mm; margin-top: 2mm; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g5 { grid-template-columns: repeat(5, 1fr); }
+  .caja { display: flex; flex-direction: column; }
+  .zona { border: 3px dashed #6b7a4b; border-radius: 12px; height: 42mm; background: #fbfcf7; }
+  .nom { text-align: center; margin-top: 2mm; font-size: 12pt; font-weight: bold; border: 2px solid #1f2a1f; border-radius: 8px; padding: 1mm 0; }
+  .corto { display: inline-block; width: 16mm; border-bottom: 2px solid #1f2a1f; }
+  .comprueba { border: 2px solid #6b7a4b; border-radius: 12px; padding: 4mm 6mm; font-size: 14pt; text-align: center; }
+  .etiqueta { display: block; font-size: 11pt; font-weight: bold; color: #4f5d33; text-transform: uppercase; margin-bottom: 2mm; }
+  footer { margin-top: auto; text-align: center; font-size: 11pt; color: #4f5d33; }
+  @media screen {
+    body { background: #e9ecdf; padding: 10px; }
+    .hoja { background: #fff; width: 210mm; height: 297mm; margin: 0 auto 20px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  }
+</style>
+</head>
+<body>
+<div id="hojas"></div>
+
+<script>
+  // tipo: "suma" (juntar dos grupos), "resta" (quitar y contar lo que queda),
+  // "multi" (grupos iguales: g grupos de n elementos).
+  const hojas = [
+    { tipo: "suma", letra: "A", ej: "Suma 1", icono: "dulce", unidad: "dulces",
+      texto: "Bluey tiene <b>24 dulces</b>. Bingo le regala <b>13 dulces</b> más. ¿Cuántos dulces tiene Bluey ahora?",
+      a: 24, b: 13, nombres: ["Bluey tiene", "Bingo regala"] },
+    { tipo: "suma", letra: "B", ej: "Suma 2", icono: "galleta", unidad: "galletas",
+      texto: "Chilli horneó <b>35 galletas</b> en la mañana y <b>28 galletas</b> en la tarde. ¿Cuántas galletas horneó en total?",
+      a: 35, b: 28, nombres: ["Mañana", "Tarde"] },
+    { tipo: "resta", letra: "A", ej: "Resta 1", icono: "pelota", unidad: "pelotas",
+      texto: "Bingo tenía <b>30 pelotas</b>. Le regaló <b>12 pelotas</b> a Coco. ¿Cuántas pelotas le quedan a Bingo?",
+      a: 30, b: 12, nombres: ["Tenía", "Regaló", "Le quedan"] },
+    { tipo: "resta", letra: "B", ej: "Resta 2", icono: "galleta", unidad: "galletas",
+      texto: "Mamá hizo <b>40 galletas</b>. En la merienda se comieron <b>17 galletas</b>. ¿Cuántas galletas quedaron?",
+      a: 40, b: 17, nombres: ["Hizo", "Se comieron", "Quedaron"] },
+    { tipo: "multi", letra: "A", ej: "Multiplicación 1", icono: "pelota", unidad: "pelotas",
+      texto: "Hay <b>4 cajas</b> y en cada caja hay <b>3 pelotas</b>. ¿Cuántas pelotas hay en total?",
+      g: 4, n: 3, nombres: ["Caja 1", "Caja 2", "Caja 3", "Caja 4"] },
+    { tipo: "multi", letra: "B", ej: "Multiplicación 2", icono: "dulce", unidad: "dulces",
+      texto: "Bluey tiene <b>5 bolsas</b> y en cada bolsa hay <b>3 dulces</b>. ¿Cuántos dulces tiene en total?",
+      g: 5, n: 3, nombres: ["Bolsa 1", "Bolsa 2", "Bolsa 3", "Bolsa 4", "Bolsa 5"] }
+  ];
+
+  const cont = document.getElementById("hojas");
+
+  function items(n, icono) {
+    return Array.from({ length: n }, () => `<span class="it ${icono}"></span>`).join("");
+  }
+
+  function cuerpo(h) {
+    if (h.tipo === "suma") {
+      const total = h.a + h.b;
+      return {
+        cuenta: `${h.a} + ${h.b} = <span class="resp"></span>`,
+        instr: `Dibuja los ${h.unidad} de cada grupo y cuéntalos juntos.`,
+        muestra: `<div class="label">${h.a} + ${h.b}:</div>
+                  <div class="items">${items(h.a, h.icono)}${items(h.b, h.icono)}</div>`,
+        zonas: `<div class="grupos g2">
+                  <div class="caja"><div class="zona"></div><div class="nom">${h.nombres[0]}: ${h.a}</div></div>
+                  <div class="caja"><div class="zona"></div><div class="nom">${h.nombres[1]}: ${h.b}</div></div>
+                </div>`,
+        comp: `Comprueba contando de nuevo: ${h.a} + ${h.b} = <span class="corto"></span>`
+      };
+    }
+    if (h.tipo === "resta") {
+      const quedan = h.a - h.b;
+      return {
+        cuenta: `${h.a} − ${h.b} = <span class="resp"></span>`,
+        instr: `Dibuja los ${h.unidad} que hay al principio. Tacha los ${h.b} que se van y cuenta los que quedan.`,
+        muestra: `<div class="label">Hay ${h.a} ${h.unidad} (tacha ${h.b}):</div>
+                  <div class="items">${items(h.a, h.icono)}</div>`,
+        zonas: `<div class="grupos g2">
+                  <div class="caja"><div class="zona"></div><div class="nom">${h.nombres[0]}: ${h.a}</div></div>
+                  <div class="caja"><div class="zona"></div><div class="nom">${h.nombres[2]}: ____</div></div>
+                </div>`,
+        comp: `Comprueba sumando: <span class="corto"></span> + ${h.b} = ${h.a}`
+      };
+    }
+    // multiplicación: g grupos de n
+    const total = h.g * h.n;
+    const cajas = h.nombres.map(nm => `
+      <div class="caja"><div class="zona"></div><div class="nom">${nm}</div></div>`).join("");
+    return {
+      cuenta: `${h.g} × ${h.n} = <span class="resp"></span>`,
+      instr: `Dibuja ${h.n} ${h.unidad} en cada ${h.g === 4 ? "caja" : "bolsa"}. Después cuenta todo.`,
+      muestra: `<div class="label">${h.g} grupos de ${h.n}:</div>
+                <div class="items">${items(h.g * h.n, h.icono)}</div>`,
+      zonas: `<div class="grupos g${h.g}">${cajas}</div>`,
+      comp: `Comprueba sumando: ${Array.from({ length: h.g }, () => h.n).join(" + ")} = ${total}`
+    };
+  }
+
+  hojas.forEach((h, idx) => {
+    const c = cuerpo(h);
+    const sec = document.createElement("section");
+    sec.className = "hoja";
+    sec.innerHTML = `
+      <header>
+        <h1>¡Sumamos, restamos y multiplicamos!</h1>
+        <p class="sub">con Bluey y su familia</p>
+      </header>
+      <div class="datos">
+        <div>Nombre: <span class="linea-campo"></span></div>
+        <div>Fecha: <span class="linea-campo" style="width:45mm"></span></div>
+      </div>
+      <div class="ejercicio">
+        <div class="titulo">${h.ej} · Hoja ${h.letra} (${idx + 1} de ${hojas.length})</div>
+        <p class="enunciado">${h.texto}</p>
+        <p class="instruccion">${c.instr}</p>
+        ${c.muestra}
+      </div>
+      <div class="cuenta">${c.cuenta}</div>
+      ${c.zonas}
+      <div class="comprueba">
+        <span class="etiqueta">Comprueba</span>
+        ${c.comp}
+      </div>
+      <footer>¡Muy bien! Pensar paso a paso nos ayuda a resolver todo</footer>
+    `;
+    cont.appendChild(sec);
+  });
+</script>
+</body>
+</html>
